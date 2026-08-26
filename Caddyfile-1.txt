@@ -1,0 +1,19 @@
+{
+    order forward_proxy before file_server
+    servers {
+        protocols h1 h2
+    }
+}
+
+:8080 {
+    forward_proxy {
+        basic_auth fe820759 CsjKr3RyoaXBsVrf_zGGpg
+        hide_ip
+        hide_via
+        probe_resistance
+    }
+
+    # Camouflage: anyone visiting without valid proxy credentials
+    # just sees an ordinary-looking site instead of an error page.
+    respond "Hello, world!" 200
+}
